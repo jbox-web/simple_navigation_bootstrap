@@ -176,4 +176,18 @@ module TestHelper # rubocop:disable Metrics/ModuleLength
       end
     end
 
+
+    # Every child shares the very same link_html hash, the way a host application
+    # declares its options once (often a frozen constant) and reuses them.
+    def shared_link_options_menu(primary)
+      shared = { class: 'text-wrap' }
+
+      primary.item :news, 'News', 'news_index_path'
+      primary.item :parent, 'Parent', '#' do |sub_nav|
+        sub_nav.item :first,  'First',  'first_path',  link_html: shared
+        sub_nav.item :second, 'Second', 'second_path', link_html: shared
+        sub_nav.item :third,  'Third',  'third_path',  link_html: shared
+      end
+    end
+
 end

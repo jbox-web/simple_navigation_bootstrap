@@ -146,6 +146,20 @@ RSpec.describe SimpleNavigationBootstrap::Bootstrap5 do
         check_selector bootstrap_menu, 'ul > li', 0
       end
     end
+
+    # A host application declares its link options once and hands the same hash
+    # to every item. Building the class list in place leaks each item's classes
+    # into the next one, so the last entry of a ten-item dropdown ended up
+    # carrying 'dropdown-item' ten times over.
+    context 'when several items share the same link_html hash' do
+      let(:bootstrap_menu) { build_menu(version: 5, menu_name: :shared_link_options_menu) }
+
+      it 'gives each of them the same classes' do
+        classes = bootstrap_menu.css('ul.dropdown-menu > li > a').map { |link| link['class'] }
+
+        expect(classes).to eq ['text-wrap dropdown-item'] * 3
+      end
+    end
   end
 
 end

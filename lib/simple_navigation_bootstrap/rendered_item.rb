@@ -27,7 +27,11 @@ module SimpleNavigationBootstrap
       # Strip the bootstrap-only keys so they don't leak as HTML attributes.
       # 'except' also returns a copy, so we no longer mutate the item's config hash.
       @options      = html_options.except(*BOOTSTRAP_OPTION_KEYS)
-      @link_options = @item.link_html_options || {}
+      # Copied for the same reason: the renderers build ':class' in place, and a
+      # host application usually hands the very same hash — often a frozen
+      # constant — to every item. Without the copy, each item inherits the
+      # classes added for the previous one.
+      @link_options = (@item.link_html_options || {}).dup
     end
 
 
