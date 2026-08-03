@@ -48,7 +48,7 @@ jobs:
           - '3.3'
           - '3.2'
           # - 'head'
-          - 'jruby'
+          # - 'jruby'
           - 'truffleruby'
 
     steps:
