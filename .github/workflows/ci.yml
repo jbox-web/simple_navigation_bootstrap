@@ -38,6 +38,7 @@ jobs:
 
   rspec:
     runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.ruby == 'head' }}
 
     strategy:
       fail-fast: false
@@ -47,7 +48,7 @@ jobs:
           - '3.4'
           - '3.3'
           - '3.2'
-          # - 'head'
+          - 'head'
           # - 'jruby'
           - 'truffleruby'
 
