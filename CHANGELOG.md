@@ -1,6 +1,6 @@
 ## CHANGELOG
 
-### Unreleased
+### 1.4.0 - 2026-12-11
 
 * Add Bootstrap5 renderer (native Bootstrap 5 markup: `nav-link`/`dropdown-item`, `data-bs-toggle`, `<hr class="dropdown-divider">`, `<h6 class="dropdown-header">`, CSS caret, `dropdown-toggle-split`)
 * Fix: restore global SimpleNavigation config even when rendering raises (no more leaked `selected_class`/`name_generator`)
