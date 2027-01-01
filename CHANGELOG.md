@@ -1,5 +1,9 @@
 ## CHANGELOG
 
+### Unreleased
+
+* Freeze the version string so that a non-main Ractor can read it
+
 ### 1.4.0 - 2026-12-11
 
 * Add Bootstrap5 renderer (native Bootstrap 5 markup: `nav-link`/`dropdown-item`, `data-bs-toggle`, `<hr class="dropdown-divider">`, `<h6 class="dropdown-header">`, CSS caret, `dropdown-toggle-split`)
