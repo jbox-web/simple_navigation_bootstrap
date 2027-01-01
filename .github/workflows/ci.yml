@@ -52,6 +52,14 @@ jobs:
           - 'head'
           # - 'jruby'
           - 'truffleruby'
+        # An axis of its own, so that the two entries below become extra jobs
+        # instead of merging into the one that already runs this Ruby.
+        jit: ['']
+        include:
+          - ruby: '4.1'
+            jit: '--yjit'
+          - ruby: '4.1'
+            jit: '--zjit'
 
     steps:
       - name: Checkout
@@ -65,7 +73,16 @@ jobs:
           ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
 
+      # A Ruby built without the JIT only warns, and would run the specs without it.
+      - name: Check that the JIT is on
+        if: matrix.jit != ''
+        env:
+          RUBYOPT: ${{ matrix.jit }}
+        run: ruby -v | grep -E '\+[YZ]JIT'
+
       - name: Run RSpec
+        env:
+          RUBYOPT: ${{ matrix.jit }}
         run: bin/rspec
 
       - name: Publish code coverage
